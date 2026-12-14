@@ -27,7 +27,7 @@ export function useTips(id: string) {
   return useQuery({ queryKey: ["tips", id], queryFn: async () => ((await load(id))?.status === "done" ? load(id) : null), staleTime: Infinity, retry: false });
 }
 
-export type TipQuery = { id: string; name: string; colors: string[]; note?: string; audience?: string | null; age?: number | null };
+export type TipQuery = { id: string; name: string; colors: string[]; note?: string; audience?: string | null; age?: number | null; domains?: string[]; others?: boolean };
 
 /** Startet die Websuche im Hintergrund und wartet auf das Ergebnis. */
 export function useSearchTips() {

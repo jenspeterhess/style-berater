@@ -10,6 +10,8 @@ import { useSession } from "@/lib/session";
 import { setActivePerson, useActivePerson, useUpdatePerson, type Person } from "@/lib/people";
 import { byStatus, useItems } from "@/lib/data";
 import { AUDIENCES, type AudienceId } from "@shared/wardrobe";
+import { setShopPrefs, useShopPrefs } from "@/lib/shops";
+import { SHOPS } from "@shared/shops";
 import { Button, Chip, Field, PageHeader, Sheet, cx, inputClass } from "@/components/ui";
 
 /** Name, Geburtsjahr und Zielgruppe einer Person. Das Alter fließt in die Stilberatung ein. */
@@ -57,6 +59,7 @@ export default function Settings() {
   const { people, active } = useActivePerson();
   const items = useItems().data;
   const [editing, setEditing] = useState<Person | null>(null);
+  const shops = useShopPrefs();
   const session = useSession();
   const [open, setOpen] = useState(false);
   const [word, setWord] = useState("");
@@ -121,6 +124,26 @@ export default function Settings() {
           <p className="mt-2.5 px-1 text-xs leading-relaxed text-muted-foreground">Die Auswahl gilt auf diesem Gerät für Schrank, Anprobe, Lookbook und Vorschläge. Der Eingang für neue Teile ist gemeinsam.</p>
         </section>
       )}
+      <section className="mx-5 mt-2 mb-5">
+        <h2 className="font-sans text-xs font-semibold tracking-wide text-muted-foreground uppercase">Bevorzugte Shops für Kauftipps</h2>
+        <div className="mt-2.5 flex flex-col gap-3 rounded-(--radius-card) bg-card p-4 shadow-soft">
+          <div className="flex flex-wrap gap-2">
+            {SHOPS.map((sh) => {
+              const on = shops.ids.includes(sh.id);
+              return (
+                <Chip key={sh.id} active={on} onClick={() => setShopPrefs({ ...shops, ids: on ? shops.ids.filter((i) => i !== sh.id) : [...shops.ids, sh.id] })}>
+                  {sh.label}
+                </Chip>
+              );
+            })}
+          </div>
+          <label className={cx("flex items-center gap-3 text-sm", !shops.ids.length && "opacity-50")}>
+            <input type="checkbox" className="size-5 accent-(--color-accent)" checked={shops.others} disabled={!shops.ids.length} onChange={(e) => setShopPrefs({ ...shops, others: e.target.checked })} />
+            Auch andere Shops zeigen
+          </label>
+          <p className="text-xs leading-relaxed text-muted-foreground">{shops.ids.length ? (shops.others ? "Treffer aus den gewählten Shops stehen vorn, andere Shops ergänzen." : "Es wird nur in den gewählten Shops gesucht.") : "Ohne Auswahl wird in allen Shops gesucht."} Gilt für neue Suchen auf diesem Gerät.</p>
+        </div>
+      </section>
       <div className="mx-5 mt-2 divide-y divide-border overflow-hidden rounded-(--radius-card) bg-card shadow-soft">
         <Link to="/avatar" className={row}>
           <UserRound className="size-5" strokeWidth={1.5} />

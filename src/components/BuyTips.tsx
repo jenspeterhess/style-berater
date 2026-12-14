@@ -3,6 +3,8 @@ import { ExternalLink, Search, Shirt } from "lucide-react";
 import { toast } from "sonner";
 import { errorMessage } from "@/lib/api";
 import { useSearchTips, useTips, type TipQuery } from "@/lib/tips";
+import { preferredDomains, useShopPrefs } from "@/lib/shops";
+import { SHOPS } from "@shared/shops";
 import { Button, StorageImage } from "./ui";
 import { formatDate, formatPrice, type ShopTip } from "@shared/wardrobe";
 
@@ -23,7 +25,10 @@ function TipPhoto({ tip }: { tip: ShopTip }) {
 export function BuyTips({ query }: { query: TipQuery }) {
   const tips = useTips(query.id).data;
   const search = useSearchTips();
-  const start = () => search.mutate(query, { onError: (e) => toast.error(errorMessage(e)) });
+  const prefs = useShopPrefs();
+  const start = () => search.mutate({ ...query, domains: preferredDomains(prefs), others: prefs.others }, { onError: (e) => toast.error(errorMessage(e)) });
+  // Suchbegriff für die Direkt-Links: Name, erste Farbe und – wenn bekannt – Damen/Herren.
+  const term = [query.name, query.colors[0], query.audience === "damen" ? "Damen" : query.audience === "herren" ? "Herren" : null].filter(Boolean).join(" ");
   return (
     <div className="flex flex-col gap-2">
       {tips && tips.tips.length > 0 && (
@@ -51,6 +56,15 @@ export function BuyTips({ query }: { query: TipQuery }) {
         {!search.isPending && <Search className="size-4" />}
         {search.isPending ? "Suche läuft, etwa eine Minute" : tips ? "Neu suchen" : "Kauftipps suchen"}
       </Button>
+      {/* Funktioniert immer, auch wenn die Suche nichts findet: die Suche des Shops, schon ausgefüllt. */}
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+        Selbst suchen:
+        {SHOPS.map((s) => (
+          <a key={s.id} href={s.search(term)} target="_blank" rel="noopener noreferrer" className="inline-flex h-8 items-center gap-1 font-semibold text-foreground underline underline-offset-2">
+            {s.label} <ExternalLink className="size-3" aria-hidden />
+          </a>
+        ))}
+      </p>
     </div>
   );
 }

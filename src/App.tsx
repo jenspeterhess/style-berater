@@ -19,6 +19,7 @@ const TryOn = lazy(() => import("@/pages/TryOn"));
 const Lookbook = lazy(() => import("@/pages/Lookbook"));
 const LookDetail = lazy(() => import("@/pages/LookDetail"));
 const Expert = lazy(() => import("@/pages/Expert"));
+const Inspiration = lazy(() => import("@/pages/Inspiration"));
 const Settings = lazy(() => import("@/pages/Settings"));
 
 const Loading = () => (
@@ -134,6 +135,7 @@ export default function App() {
           <Route path="/lookbook/:id" element={<LookDetail />} />
           <Route path="/einstellungen" element={<Settings />} />
           <Route path="/experte" element={<Expert />} />
+          <Route path="/inspiration" element={<Inspiration />} />
           <Route element={<WithNav />}>
             <Route path="/heute" element={<Today />} />
             <Route path="/schrank" element={<Wardrobe tab="wardrobe" />} />

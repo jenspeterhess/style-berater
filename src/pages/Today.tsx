@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, Shirt, Sparkles, UserRound } from "lucide-react";
+import { ChevronRight, ImagePlus, Shirt, Sparkles, UserRound } from "lucide-react";
 import { byStatus, ofPerson, useItems } from "@/lib/data";
 import { useActivePerson } from "@/lib/people";
 import { loadAdvice } from "@/lib/expert";
@@ -90,6 +90,9 @@ export default function Today() {
             )}
             <Link to={`/experte?anlass=${occasion}`} className={cx("flex h-13 items-center justify-center gap-2 rounded-full text-[15px] font-semibold", look ? "border border-border bg-card" : "bg-primary text-primary-foreground")}>
               <Sparkles className="size-4" /> {look ? "Empfehlung und fehlende Teile ansehen" : "Styling-Experten fragen"}
+            </Link>
+            <Link to="/inspiration" className="flex h-13 items-center justify-center gap-2 rounded-full border border-border bg-card text-[15px] font-semibold">
+              <ImagePlus className="size-4" /> Look von einem Bild nachstylen
             </Link>
             {wardrobe.length === 0 && (
               <Link to="/erfassen" className="flex h-13 items-center justify-center gap-2 rounded-full border border-border bg-card text-[15px] font-semibold">
