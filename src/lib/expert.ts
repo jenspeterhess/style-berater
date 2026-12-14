@@ -15,6 +15,7 @@ export function useExpert() {
         items: items.map(({ id, name, category, colors, style, season }) => ({ id, name, category, colors, style, season })),
         wishlist: wishlist.map((i) => i.name).slice(0, 60),
         exclude,
+        profile: person.style_profile ?? null,
       }),
   });
 }

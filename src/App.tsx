@@ -20,6 +20,7 @@ const Lookbook = lazy(() => import("@/pages/Lookbook"));
 const LookDetail = lazy(() => import("@/pages/LookDetail"));
 const Expert = lazy(() => import("@/pages/Expert"));
 const Inspiration = lazy(() => import("@/pages/Inspiration"));
+const Privacy = lazy(() => import("@/pages/Privacy"));
 const Settings = lazy(() => import("@/pages/Settings"));
 
 const Loading = () => (
@@ -128,6 +129,7 @@ export default function App() {
         <Route path="/registrieren" element={<Auth mode="signup" />} />
         <Route path="/passwort-vergessen" element={<Auth mode="forgot" />} />
         <Route path="/passwort-neu" element={<Auth mode="reset" />} />
+        <Route path="/datenschutz" element={<Privacy />} />
         <Route element={<Protected />}>
           <Route path="/willkommen" element={<Welcome />} />
           <Route path="/avatar" element={<AvatarSetup />} />

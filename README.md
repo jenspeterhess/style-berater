@@ -59,3 +59,11 @@ Lang laufende Aufträge (`api/job-background.ts`, `api/shop-background.ts`) antw
 Nötige Umgebungsvariablen (Production und Preview): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`,
 `SUPABASE_SERVICE_ROLE_KEY`, `ANTHROPIC_API_KEY`, optional `OPENAI_API_KEY`.
 Bei Supabase muss die Vercel-Adresse unter Authentication → URL Configuration eingetragen sein.
+
+## Pinterest-Anbindung
+
+Je Person lässt sich ein eigenes Pinterest-Board als Inspirationsquelle verbinden (`server/lib/pinterest.ts`,
+`server/handlers/pinterest.ts`, Rücksprung in `server/handlers/pinterest-callback.ts`). Nötig sind eine Pinterest-Entwickler-App
+und die Umgebungsvariablen `PINTEREST_APP_ID` und `PINTEREST_APP_SECRET`. Als Redirect-URI ist in der Pinterest-App
+`https://<app-adresse>/api/pinterest-callback` einzutragen. Die Zugangsdaten liegen in der Tabelle `pinterest_accounts`,
+die nur der Server lesen kann; die Pins in `pins`.

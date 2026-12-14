@@ -11,6 +11,8 @@ const Body = z.object({
   items: z.array(z.object({ id: z.string().uuid(), name: z.string().max(200), category: z.string(), colors: z.array(z.string()), style: z.string(), season: z.string() })).max(400),
   wishlist: z.array(z.string().max(200)).max(60).default([]),
   exclude: z.array(z.array(z.string())).max(20).optional(),
+  // Geschmack der Person, abgeleitet aus ihren gemerkten Inspirationsbildern.
+  profile: z.string().max(1500).nullable().optional(),
 });
 
 const Advice = z.object({
@@ -68,7 +70,7 @@ export default api(
         content: [
           {
             type: "text",
-            text: `Person: ${who}\nAnlass: ${body.occasion}\nHeute ist der ${new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long" })}; wähle zur Jahreszeit passende Teile.${avoid}${wishes}\n\nKleiderschrank (id | name | kategorie | farben | stil | saison):\n${catalog || "(noch leer)"}`,
+            text: `Person: ${who}${body.profile ? `\nGeschmack der Person (aus ihren gemerkten Inspirationsbildern, als Orientierung): ${body.profile}` : ""}\nAnlass: ${body.occasion}\nHeute ist der ${new Date().toLocaleDateString("de-DE", { day: "numeric", month: "long" })}; wähle zur Jahreszeit passende Teile.${avoid}${wishes}\n\nKleiderschrank (id | name | kategorie | farben | stil | saison):\n${catalog || "(noch leer)"}`,
           },
         ],
         schema: Advice,

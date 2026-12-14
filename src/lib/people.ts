@@ -13,6 +13,9 @@ export type Person = {
   selfie_path: string | null;
   body_path: string | null;
   sort: number;
+  /** Geschmack der Person, abgeleitet aus ihren Pinterest-Pins. */
+  style_profile?: string | null;
+  style_profile_at?: string | null;
 };
 
 /** Startbelegung für ein neues Konto. Namen und Geburtsjahr lassen sich in den Einstellungen ändern. */

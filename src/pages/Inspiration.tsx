@@ -8,6 +8,8 @@ import { ofPerson, useItems } from "@/lib/data";
 import { blobToDataUrl, resizeImage } from "@/lib/images";
 import { ageOf, useActivePerson } from "@/lib/people";
 import { AdviceView } from "@/components/AdviceView";
+import { PinterestSection } from "@/components/PinterestSection";
+import { ARTIFACT } from "@/lib/target";
 import { Button, FileInput, RenderOverlay, Spinner, cx } from "@/components/ui";
 import type { Advice } from "@shared/wardrobe";
 
@@ -146,6 +148,8 @@ export default function Inspiration() {
           <AdviceView key={current.id} advice={current.advice} wardrobe={wardrobe} wished={new Set(wishlist.map((i) => i.id))} occasion={null} label="Der Look" emptyText="Für diesen Look ist noch nichts Passendes im Schrank." />
         </>
       ) : null}
+
+      {!ARTIFACT && active && !items.isPending && <PinterestSection key={active.id} person={active} wardrobe={wardrobe} wishlist={wishlist} />}
     </div>
   );
 }

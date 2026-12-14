@@ -24,6 +24,9 @@ export default function Landing() {
         <Link to="/anmelden" className="mt-2 flex h-12 items-center justify-center text-sm font-semibold">
           Ich habe schon ein Konto
         </Link>
+        <Link to="/datenschutz" className="mt-1 flex h-9 items-center justify-center text-xs text-muted-foreground underline underline-offset-2">
+          Datenschutz
+        </Link>
       </div>
     </div>
   );
